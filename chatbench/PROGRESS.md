@@ -104,3 +104,5 @@
 
 - Run `20261208_230238_day_mixed_heavy`: 24/24 mỗi bên, cùng lịch 1–10 TPS, 20 giây/slot, hai client. A và B dùng overlay riêng từ mốc `heavy-baseline-a`, không dựng lại body. Lịch ngẫu nhiên và seed ghi trong `DAY_RUN.md`.
 - Mỗi bên 2.318 thành công gồm 921 đọc và 1.397 ghi. Không lỗi, trễ hay bỏ. Prometheus hợp lệ 24/24 mỗi bên. P95 đọc A/B 181,619/63,916 ms, ghi 38,308/8,386 ms. Từ đầu slot A đến hết slot B khoảng 17 phút. Notebook render từ số đo gốc.
+
+- Hoàn tất cặp chỉ INSERT 8 KiB tại 10 TPS, 570 INSERT mỗi bên. WAL đúng câu INSERT từ pg_stat_statements và kết quả tại `reports/WRITE_COST.md`. Đã chuyển extension về schema chatbench sau đo.

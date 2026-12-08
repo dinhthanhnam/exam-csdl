@@ -1,0 +1,4 @@
+variant,insert_success,rows_added,failed,skipped,tps,p50_ms,p95_ms,wal_bytes_per_insert,wal_source,calls_delta,rows_delta,wal_bytes_delta,wal_records_delta,wal_fpi_delta,wal_status,row_count,history_index_bytes,all_index_bytes
+A,570,570,0,0,9.527362,2.952,6.801,11011.312280701753,WAL của câu INSERT (pg_stat_statements),570,570,6276448,7438,154,ok,1127054,0,50651136
+B,570,570,0,0,9.526749,3.203,7.089,18061.133333333335,WAL của câu INSERT (pg_stat_statements),570,570,10294846,8008,692,ok,1127054,45760512,96411648
+B - A,0,0,0,0,-0.0006129999999995306,0.2509999999999999,0.28800000000000026,7049.821052631582,,0,0,4018398,570,538,,0,45760512,45760512

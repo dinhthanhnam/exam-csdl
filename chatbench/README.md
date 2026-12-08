@@ -16,3 +16,5 @@ Database: `csdl_bench`; schema: `chatbench`. Thư mục backup, run và thông t
 Hướng dẫn chạy mô phỏng 24 giờ: [DAY_RUN.md](DAY_RUN.md).
 
 Dữ liệu lượt A/B chính thức được lưu trong [public/](public/README.md) và có thể mở trực tiếp bằng [notebook](notebooks/mo_phong_24_gio.ipynb).
+
+- [Mục 3.5: chi phí ghi của index](reports/WRITE_COST.md).

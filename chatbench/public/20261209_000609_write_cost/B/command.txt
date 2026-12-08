@@ -1,0 +1,1 @@
+pgbench -n -M prepared -c 2 -j 1 -R 10 -L 2000 -D min_conversation=1 -D max_conversation=5000 -f workloads/write_heavy.sql -T 60 --random-seed=20261208 --failures-detailed -l --log-prefix=runs/20261209_000609_write_cost/B/transactions

@@ -7,3 +7,5 @@
 - `day_summary.csv` chứa P95 toàn lượt tính từ giao dịch thành công, tách đọc và ghi.
 
 Notebook [mô phỏng 24 giờ](../notebooks/mo_phong_24_gio.ipynb) đọc trực tiếp các CSV này. Xem [phương pháp đo](../DAY_RUN.md) để diễn giải số liệu.
+
+[Lượt chỉ INSERT A/B](20261209_000609_write_cost/) chứa CSV tổng hợp, log pgbench và counter WAL. Xem [mục 3.5](../reports/WRITE_COST.md).
