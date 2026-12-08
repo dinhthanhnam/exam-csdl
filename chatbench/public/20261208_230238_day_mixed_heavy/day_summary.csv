@@ -1,0 +1,5 @@
+variant,workload,valid_intervals,expected_intervals,samples,p95_ms
+A,read,24,24,921,181.619
+A,write,24,24,1397,38.308
+B,read,24,24,921,63.916
+B,write,24,24,1397,8.386

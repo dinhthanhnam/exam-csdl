@@ -12,3 +12,7 @@
 - [MEASUREMENT.md](MEASUREMENT.md): yêu cầu đo; [PROGRESS.md](PROGRESS.md): nhật ký thực hiện.
 
 Database: `csdl_bench`; schema: `chatbench`. Thư mục backup, run và thông tin kết nối cục bộ được loại khỏi Git.
+
+Hướng dẫn chạy mô phỏng 24 giờ: [DAY_RUN.md](DAY_RUN.md).
+
+Dữ liệu lượt A/B chính thức được lưu trong [public/](public/README.md) và có thể mở trực tiếp bằng [notebook](notebooks/mo_phong_24_gio.ipynb).

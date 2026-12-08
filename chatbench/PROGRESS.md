@@ -78,3 +78,29 @@
 - Đã tạo và chạy notebook `notebooks/so_sanh_doc_ab.ipynb` từ dữ liệu hai run; lưu sẵn bảng và biểu đồ trong notebook. Kernel sử dụng `.venv` của chatbench.
 - Chuẩn bị notebook Plotly tương tác và đề xuất kịch bản 5 phút trong `SCENARIOS.md`: đọc đều, đọc tập trung, ghi và hỗn hợp. Đây là phương án pilot đề xuất; chưa chạy mới, chưa xác nhận restore và WAL.
 - Theo yêu cầu, đã xóa log ba lượt thử cũ 15:23, 15:26 và 15:48 cùng notebook matplotlib cũ. Những kết quả lịch sử ghi phía trên được giữ trong nhật ký nhưng không còn file run tương ứng. Giữ cặp đo 16:11/16:13 và hai lượt warmup liên quan.
+
+## Mô phỏng 24 giờ
+
+- Đã thêm `run_day.sh`, `day_report.py` và notebook Plotly. Smoke A/B giờ 00 và 11, mỗi interval 5 giây, cả bốn interval hợp lệ. Baseline được khôi phục nguyên tử trước mỗi phương án.
+- Smoke cho thấy pgbench có thể thoát sớm khi lịch không còn lượt gửi. Runner chính giữ nhịp theo đồng hồ monotonic và lưu riêng thời điểm pgbench thoát. Công thức và lệnh tái lập tại `DAY_RUN.md`.
+- Pilot 20 giây tại 5 TPS đạt A 4,858 TPS, B 4,880 TPS, không lỗi hoặc bỏ. Khóa peak 5 TPS cho cặp `20261208_173510_day_mixed`. Kiểm tra nhánh báo lỗi/thiếu bằng bản sao log smoke.
+- Cặp `20261208_173510_day_mixed` hoàn tất 24/24 mỗi bên, 48/48 interval khớp log và có Prometheus hợp lệ. Mỗi bên 483 đọc và 736 ghi thành công, không lỗi hoặc bỏ. B có 1 lượt thành công trễ. P95 đọc A/B 118,544/3,860 ms, ghi 8,670/6,089 ms. Đây là một cặp ở tải đã chọn, chưa lặp BA hoặc tách WAL câu ghi. Đã chạy notebook và lưu output.
+
+- Đã rà và render lại bảy biểu đồ notebook 24 giờ. P95 đọc/ghi dùng trục log, đủ 24 điểm mỗi đường. Đối chiếu 96 giá trị P95 theo giờ với log gốc.
+
+## Pilot payload lớn
+
+- Bắt đầu pilot 10 TPS, mixed 40/60, 45 giây mỗi bên với body 8 KiB và baseline giống nhau. Giữ bộ kết quả 5 TPS để đối chiếu.
+- Pilot nặng A đo 45 giây: 461 giao dịch thành công, 10,24 TPS theo slot, 0 lỗi/trễ/bỏ. CPU VM 34,87%, đọc vda 1.501 KiB/s và ghi 223,3 KiB/s trong 40 giây giữa 9 mẫu. Body 8.192 byte, quan hệ 9.623 MB. Đây là số đo A; B được dựng riêng từ cùng baseline.
+- Pilot nặng hoàn tất cả A/B. B: 461 giao dịch, 10,24 TPS, CPU VM 4,20%, đọc vda 1.635,5 KiB/s, ghi 425,1 KiB/s, P95 đọc 61,823 ms, P95 ghi 6,509 ms. A: P95 đọc 186,396 ms, P95 ghi 69,446 ms. Mỗi bên 218 đọc và 243 ghi, không lỗi/trễ/bỏ. Cả hai có 9 mẫu Prometheus phủ 40 giây. Dừng sau pilot theo yêu cầu.
+
+- Snapshot VM sau pilot B: `heavy-post-pilot-b-20261208-222246`, external qcow2, disk-only quiesced. Chưa đo restore.
+
+- Snapshot `heavy-baseline-a`: xóa 243 dòng pilot B, đưa identity về ID kế tiếp 1127356 và bỏ index lịch sử. Kiểm tra còn 1.127.054 messages. Chưa thử restore.
+
+- Đã dọn tám thư mục kết quả cũ theo yêu cầu. Lượt đầy đủ tiếp theo sẽ là bộ số liệu chính. Snapshot và baseline được giữ.
+
+## Lượt chính heavy từ snapshot
+
+- Run `20261208_230238_day_mixed_heavy`: 24/24 mỗi bên, cùng lịch 1–10 TPS, 20 giây/slot, hai client. A và B dùng overlay riêng từ mốc `heavy-baseline-a`, không dựng lại body. Lịch ngẫu nhiên và seed ghi trong `DAY_RUN.md`.
+- Mỗi bên 2.318 thành công gồm 921 đọc và 1.397 ghi. Không lỗi, trễ hay bỏ. Prometheus hợp lệ 24/24 mỗi bên. P95 đọc A/B 181,619/63,916 ms, ghi 38,308/8,386 ms. Từ đầu slot A đến hết slot B khoảng 17 phút. Notebook render từ số đo gốc.
