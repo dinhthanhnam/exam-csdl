@@ -1,0 +1,14 @@
+name: exam-csdl-postgres-proxy
+services:
+  postgres-proxy:
+    image: haproxy:3.0-alpine
+    restart: unless-stopped
+    network_mode: host
+    user: haproxy
+    volumes:
+      - ./haproxy.cfg:/usr/local/etc/haproxy/haproxy.cfg:ro
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: '3'

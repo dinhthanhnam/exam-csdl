@@ -1,0 +1,29 @@
+name: exam-csdl-db
+services:
+  postgres:
+    image: postgres:17
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: csdl_bench
+      POSTGRES_USER: bench_admin
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?POSTGRES_PASSWORD is required}
+      POSTGRES_INITDB_ARGS: --auth-host=scram-sha-256
+    ports:
+      - '192.168.123.10:5432:5432'
+    command: ['postgres', '-c', 'hba_file=/etc/postgresql/pg_hba.conf']
+    shm_size: 1gb
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./pg_hba.conf:/etc/postgresql/pg_hba.conf:ro
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U bench_admin -d csdl_bench']
+      interval: 5s
+      timeout: 3s
+      retries: 30
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: '3'
+volumes:
+  postgres_data:

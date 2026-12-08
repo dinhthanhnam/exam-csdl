@@ -1,0 +1,9 @@
+.state/
+vm/cloud-init/
+vm/.env
+vm/.pgpass
+*.log
+__pycache__/
+.venv/
+chatbench/runs/
+chatbench/backups/

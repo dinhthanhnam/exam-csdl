@@ -1,0 +1,11 @@
+<network>
+  <name>exam-csdl</name>
+  <forward mode='nat'/>
+  <bridge name='virbr-exam' stp='on' delay='0'/>
+  <ip address='192.168.123.1' netmask='255.255.255.0'>
+    <dhcp>
+      <range start='192.168.123.100' end='192.168.123.200'/>
+      <host mac='52:54:00:ce:cd:10' name='exam-csdl-db' ip='192.168.123.10'/>
+    </dhcp>
+  </ip>
+</network>
