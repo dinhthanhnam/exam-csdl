@@ -1,0 +1,12 @@
+                                                                 QUERY PLAN
+--------------------------------------------------------------------------------------------------------------------------------------------
+ Limit  (cost=0.43..191.46 rows=100 width=41) (actual time=0.087..0.138 rows=100 loops=1)
+   Buffers: shared hit=4 read=6
+   ->  Index Scan using messages_history_idx on messages  (cost=0.43..445.53 rows=233 width=41) (actual time=0.085..0.127 rows=100 loops=1)
+         Index Cond: (conversation_id = 1)
+         Buffers: shared hit=4 read=6
+ Planning:
+   Buffers: shared hit=112 read=1
+ Planning Time: 0.532 ms
+ Execution Time: 0.170 ms
+(9 rows)

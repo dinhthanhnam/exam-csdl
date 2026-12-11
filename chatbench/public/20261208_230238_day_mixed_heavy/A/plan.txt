@@ -1,0 +1,23 @@
+                                                                QUERY PLAN
+------------------------------------------------------------------------------------------------------------------------------------------
+ Limit  (cost=54184.99..54196.66 rows=100 width=41) (actual time=261.789..263.744 rows=100 loops=1)
+   Buffers: shared hit=348 read=47033
+   ->  Gather Merge  (cost=54184.99..54239.83 rows=470 width=41) (actual time=261.787..263.713 rows=100 loops=1)
+         Workers Planned: 2
+         Workers Launched: 2
+         Buffers: shared hit=348 read=47033
+         ->  Sort  (cost=53184.97..53185.55 rows=235 width=41) (actual time=258.144..258.146 rows=34 loops=3)
+               Sort Key: created_at DESC, message_id DESC
+               Sort Method: quicksort  Memory: 25kB
+               Buffers: shared hit=348 read=47033
+               Worker 0:  Sort Method: quicksort  Memory: 25kB
+               Worker 1:  Sort Method: top-N heapsort  Memory: 39kB
+               ->  Parallel Seq Scan on messages  (cost=0.00..53175.98 rows=235 width=41) (actual time=130.872..257.938 rows=242 loops=3)
+                     Filter: (conversation_id = 1)
+                     Rows Removed by Filter: 375443
+                     Buffers: shared hit=260 read=47033
+ Planning:
+   Buffers: shared hit=90
+ Planning Time: 0.400 ms
+ Execution Time: 263.805 ms
+(20 rows)
